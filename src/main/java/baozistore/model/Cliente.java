@@ -1,0 +1,55 @@
+package baozistore.model;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+import java.time.LocalDate;
+
+@Entity
+public class Cliente {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nome;
+
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate clienteDesde;
+
+    public Cliente() {
+    }
+
+    public Cliente(Long id, String nome, LocalDate clienteDesde) {
+        this.id = id;
+        this.nome = nome;
+        this.clienteDesde = clienteDesde;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public LocalDate getClienteDesde() {
+        return clienteDesde;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setClienteDesde(LocalDate clienteDesde) {
+        this.clienteDesde = clienteDesde;
+    }
+}
